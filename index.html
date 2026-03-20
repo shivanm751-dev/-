@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيدية دانيا 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Great+Vibes&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #e8637a;
+    --deep-rose: #c0394f;
+    --gold: #d4a843;
+    --cream: #fff5f7;
+    --blush: #fce4ec;
+    --dark: #2a0a10;
+  }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ─── PARTICLES ─── */
+  #particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .petal {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: fall linear infinite;
+    opacity: 0.7;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-40px) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ─── LANDING PAGE ─── */
+  #landing {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: radial-gradient(ellipse at 50% 0%, #5c1628 0%, #2a0a10 60%);
+  }
+
+  .big-heart {
+    font-size: 5rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    display: block;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 20px #e8637a);
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%  { transform: scale(1.2); }
+    28%  { transform: scale(1); }
+    42%  { transform: scale(1.15); }
+    56%  { transform: scale(1); }
+  }
+
+  .eid-label {
+    font-family: 'Great Vibes', cursive;
+    color: var(--gold);
+    font-size: 2rem;
+    letter-spacing: 3px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .main-title {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 8vw, 5rem);
+    color: #fff;
+    line-height: 1.2;
+    margin: 0.5rem 0 0.3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .main-title span {
+    color: var(--rose);
+    text-shadow: 0 0 30px #e8637a88;
+  }
+
+  .subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    color: #f9c8d4;
+    font-weight: 400;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .gift-btn {
+    position: relative;
+    background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    color: #fff;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 1rem 2.8rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 30px #e8637a66, 0 0 0 0 #e8637a44;
+    animation: pulse-ring 2s 2s infinite, fadeUp 1s 1.2s forwards;
+    opacity: 0;
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 2;
+  }
+  .gift-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 14px 40px #e8637a99;
+  }
+  .gift-btn:active { transform: scale(0.97); }
+
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 8px 30px #e8637a66, 0 0 0 0 #e8637a55; }
+    70%  { box-shadow: 0 8px 30px #e8637a66, 0 0 0 18px #e8637a00; }
+    100% { box-shadow: 0 8px 30px #e8637a66, 0 0 0 0 #e8637a00; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .deco-line {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.2rem auto;
+    opacity: 0;
+    animation: fadeUp 1s 0.75s forwards;
+  }
+
+  /* ─── GIFT PAGE ─── */
+  #gift {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #0d0307;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.8s;
+  }
+  #gift.show {
+    display: flex;
+    opacity: 1;
+  }
+
+  .gift-hearts {
+    font-size: 2.5rem;
+    letter-spacing: 6px;
+    margin-bottom: 1rem;
+    animation: bounce 1s ease-in-out infinite alternate;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-10px); }
+  }
+
+  .music-card {
+    background: linear-gradient(135deg, #1a0810, #2d0c18);
+    border: 1px solid #e8637a44;
+    border-radius: 24px;
+    padding: 1.5rem 1.5rem 1rem;
+    width: min(520px, 95vw);
+    box-shadow: 0 20px 60px #00000088, 0 0 40px #e8637a22;
+    margin-bottom: 1.5rem;
+  }
+
+  .song-label {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  .song-name {
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+
+  .yt-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, #ff0000cc, #cc0000);
+    color: #fff;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 0.9rem 2rem;
+    border-radius: 14px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 25px #ff000044;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 0.3rem;
+  }
+  .yt-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px #ff000066;
+  }
+  .yt-icon { font-size: 1.6rem; }
+
+  .love-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3rem, 12vw, 6rem);
+    background: linear-gradient(135deg, #fff 0%, var(--rose) 40%, var(--gold) 80%, #fff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+    filter: drop-shadow(0 0 20px #e8637a66);
+    margin-top: 0.5rem;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* stars bg for gift page */
+  #gift::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 80%, #5c162833 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, #3a0f2033 0%, transparent 50%);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- Falling petals -->
+<div id="particles"></div>
+
+<!-- ══════ LANDING PAGE ══════ -->
+<section id="landing">
+  <span class="big-heart">💗</span>
+  <div class="eid-label">✨ عيدية خاصة ✨</div>
+  <div class="deco-line"></div>
+  <h1 class="main-title">
+    <span>دانيا</span>
+  </h1>
+  <p class="subtitle">انتِ عيدي وروحي 🌸</p>
+  <button class="gift-btn" onclick="openGift()">
+    🎁 اضغطي وخذي هديتك
+  </button>
+</section>
+
+<!-- ══════ GIFT PAGE ══════ -->
+<section id="gift">
+  <div class="gift-hearts">💖 🎀 💖</div>
+
+  <div class="music-card">
+    <div class="song-label">أغنيتك المفضلة 🎵</div>
+    <div class="song-name">Poizi — Perde</div>
+    <a class="yt-btn" href="https://www.youtube.com/watch?v=WePmBZppnq4" target="_blank">
+      <span class="yt-icon">▶️</span>
+      استمعي للأغنية على يوتيوب
+    </a>
+  </div>
+
+  <div class="love-text">I love you</div>
+</section>
+
+<script>
+  /* ── Falling petals ── */
+  const emojis = ['🌸','🌺','🌷','✨','💗','🌹','💫'];
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 28; i++) {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.top = (Math.random() * -100) + 'px';
+    el.style.animationDuration = (5 + Math.random() * 8) + 's';
+    el.style.animationDelay = (Math.random() * 6) + 's';
+    el.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+    container.appendChild(el);
+  }
+
+  /* ── Open gift ── */
+  function openGift() {
+    const btn = document.querySelector('.gift-btn');
+    btn.textContent = '💝 ...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      const giftEl = document.getElementById('gift');
+      giftEl.style.display = 'flex';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => { giftEl.style.opacity = '1'; });
+      });
+      document.getElementById('landing').style.display = 'none';
+    }, 600);
+  }
+</script>
+</body>
+</html>
